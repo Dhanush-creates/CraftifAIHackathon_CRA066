@@ -1,6 +1,9 @@
 [Screencast from 2026-08-08 15-38-57.webm](https://github.com/user-attachments/assets/cd1c819b-c197-427d-8172-2c5af6fd2acc)
 
 
+<img width="1920" height="1080" alt="Screenshot from 2026-08-08 16-47-52" src="https://github.com/user-attachments/assets/4041c629-3227-4521-ab7e-d7ae44fce893" />
+
+
 
 # CraftifAIHackathon_CRA066: Aurora
 
@@ -19,3 +22,7 @@ See the demo video link below for the full screen recording showing the PipeGen 
 ## 5. Demo Video Link
 
 https://drive.google.com/file/d/1XCsMUqrIckUxQFWm7S3KoEqxT6cYwDgB/view?usp=drive_link
+https://drive.google.com/file/d/1XCsMUqrIckUxQFWm7S3KoEqxT6cYwDgB/view?usp=drive_link
+
+<img width="1920" height="1080" alt="Screenshot from 2026-08-08 15-19-03" src="https://github.com/user-attachments/assets/0b01ed61-975d-4dc2-9c4a-ce05794a118c" />
+
