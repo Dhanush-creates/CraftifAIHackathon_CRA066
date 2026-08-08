@@ -1,3 +1,7 @@
+[Screencast from 2026-08-08 15-38-57.webm](https://github.com/user-attachments/assets/cd1c819b-c197-427d-8172-2c5af6fd2acc)
+
+
+
 # CraftifAIHackathon_CRA066: Aurora
 
 ## 1. What It Does
@@ -13,4 +17,5 @@ We built a real-time Python CLI telemetry dashboard (`cli_app.py`) that hooks in
 See the demo video link below for the full screen recording showing the PipeGen inference stream alongside the synchronized CLI telemetry dashboard.
 
 ## 5. Demo Video Link
-[INSERT YOUR GOOGLE DRIVE VIDEO LINK HERE]
+
+https://drive.google.com/file/d/1XCsMUqrIckUxQFWm7S3KoEqxT6cYwDgB/view?usp=drive_link
