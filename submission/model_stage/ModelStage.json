@@ -1,0 +1,1311 @@
+{
+  "version": 1,
+  "steps": {
+    "visualize": {
+      "step": "visualize",
+      "status": "ok",
+      "summary": "92 nodes \u00b7 every operator is one TensorRT can take",
+      "detail": "",
+      "data": {
+        "model_path": "/home/pc/.pipegen/dhanush.cseiot/7fe542e7-df85-4eb0-9e6c-2552b243ad4c/src1/Pose_Estimation/models/pose_estimation.onnx",
+        "nodes": 92,
+        "blocking": [],
+        "surgery_applied": false,
+        "exported_path": ""
+      },
+      "warnings": [],
+      "artifacts": {},
+      "recorded_at": 1786182099.3922691
+    },
+    "compile": {
+      "step": "compile",
+      "status": "warning",
+      "summary": "FP16 engine built in 2.5s \u2014 34 TRT layers, 47.7 MB.",
+      "detail": "**pose_estimation.onnx \u2192 pose_estimation.fp16.plan** (TensorRT 10.3.0)\n\n| | |\n|---|---|\n| Precision | FP16 |\n| Build flags | `--fp16` |\n| Build time | 2.5 s |\n| Engine size | 47.7 MB |\n| TRT layers | 34 |\n| Reformat share | 9% |\n\n**Precision TensorRT actually chose**\n\n| Precision | Layers |\n|---|---:|\n| FP16 | 32 |\n| FP32 | 2 |\n\n**Layer types**\n\n| Type | Count |\n|---|---:|\n| CaskConvolution | 24 |\n| CaskGemmDeconvolution | 6 |\n| Reformat | 3 |\n| CaskPooling | 1 |\n\nNothing has been measured yet \u2014 run the benchmark for speed, power and thermal.",
+      "data": {
+        "onnx_path": "/home/pc/.pipegen/dhanush.cseiot/7fe542e7-df85-4eb0-9e6c-2552b243ad4c/src1/Pose_Estimation/models/pose_estimation.onnx",
+        "engine_path": "/home/pc/.pipegen/dhanush.cseiot/7fe542e7-df85-4eb0-9e6c-2552b243ad4c/model_stage/pose_estimation.fp16.plan",
+        "tensorrt": "10.3.0",
+        "precision": "fp16",
+        "flags": {
+          "fp16": true
+        },
+        "built": true,
+        "from_cache": false,
+        "build_seconds": 2.532,
+        "engine_bytes": 47742212,
+        "layer_count": 34,
+        "layers": [
+          {
+            "index": 0,
+            "name": "Reformatting CopyNode for Input Tensor 0 to node_of_173 + node_of_174 + node_of_175",
+            "type": "Reformat",
+            "precision": "FP16",
+            "tactic": "0x00000000000003e8",
+            "metadata": "",
+            "inputs": [
+              {
+                "Name": "input.1",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  3,
+                  224,
+                  224
+                ],
+                "Format/Datatype": "Row major linear FP32"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "Reformatted Input Tensor 0 to node_of_173 + node_of_174 + node_of_175",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  3,
+                  224,
+                  224
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 4 == 0"
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "name": "node_of_173 + node_of_174 + node_of_175",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0x9007f82c84019bea",
+            "metadata": "[ONNX Layer: node_of_173]\u001e[ONNX Layer: node_of_174]\u001e[ONNX Layer: node_of_175]",
+            "inputs": [
+              {
+                "Name": "Reformatted Input Tensor 0 to node_of_173 + node_of_174 + node_of_175",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  3,
+                  224,
+                  224
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 4 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "175",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  64,
+                  112,
+                  112
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "name": "node_of_176",
+            "type": "CaskPooling",
+            "precision": "FP16",
+            "tactic": "0x6cc99546c45a36fc",
+            "metadata": "[ONNX Layer: node_of_176]",
+            "inputs": [
+              {
+                "Name": "175",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  64,
+                  112,
+                  112
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "176",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  64,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "name": "node_of_177 + node_of_178 + node_of_179",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0xded5318b4a444b84",
+            "metadata": "[ONNX Layer: node_of_177]\u001e[ONNX Layer: node_of_178]\u001e[ONNX Layer: node_of_179]",
+            "inputs": [
+              {
+                "Name": "176",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  64,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "179",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  64,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "name": "node_of_180 + node_of_181 + node_of_182 + node_of_183",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0x56c66ffbce24b635",
+            "metadata": "[ONNX Layer: node_of_180]\u001e[ONNX Layer: node_of_181]\u001e[ONNX Layer: node_of_182]\u001e[ONNX Layer: node_of_183]",
+            "inputs": [
+              {
+                "Name": "179",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  64,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              },
+              {
+                "Name": "176",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  64,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "183",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  64,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 5,
+            "name": "node_of_184 + node_of_185 + node_of_186",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0xded5318b4a444b84",
+            "metadata": "[ONNX Layer: node_of_184]\u001e[ONNX Layer: node_of_185]\u001e[ONNX Layer: node_of_186]",
+            "inputs": [
+              {
+                "Name": "183",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  64,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "186",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  64,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 6,
+            "name": "node_of_187 + node_of_188 + node_of_189 + node_of_190",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0x56c66ffbce24b635",
+            "metadata": "[ONNX Layer: node_of_187]\u001e[ONNX Layer: node_of_188]\u001e[ONNX Layer: node_of_189]\u001e[ONNX Layer: node_of_190]",
+            "inputs": [
+              {
+                "Name": "186",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  64,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              },
+              {
+                "Name": "183",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  64,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "190",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  64,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 7,
+            "name": "node_of_191 + node_of_192 + node_of_193",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0xd076fab92f5706c9",
+            "metadata": "[ONNX Layer: node_of_191]\u001e[ONNX Layer: node_of_192]\u001e[ONNX Layer: node_of_193]",
+            "inputs": [
+              {
+                "Name": "190",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  64,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "193",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  128,
+                  28,
+                  28
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 8,
+            "name": "node_of_196 + node_of_197",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0x784dcede905d06c0",
+            "metadata": "[ONNX Layer: node_of_196]\u001e[ONNX Layer: node_of_197]",
+            "inputs": [
+              {
+                "Name": "190",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  64,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "197",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  128,
+                  28,
+                  28
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 9,
+            "name": "node_of_194 + node_of_195 + node_of_198 + node_of_199",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0x263a38afd75e3a43",
+            "metadata": "[ONNX Layer: node_of_194]\u001e[ONNX Layer: node_of_195]\u001e[ONNX Layer: node_of_198]\u001e[ONNX Layer: node_of_199]",
+            "inputs": [
+              {
+                "Name": "193",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  128,
+                  28,
+                  28
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              },
+              {
+                "Name": "197",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  128,
+                  28,
+                  28
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "199",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  128,
+                  28,
+                  28
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 10,
+            "name": "node_of_200 + node_of_201 + node_of_202",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0xe29800439b9d3cf7",
+            "metadata": "[ONNX Layer: node_of_200]\u001e[ONNX Layer: node_of_201]\u001e[ONNX Layer: node_of_202]",
+            "inputs": [
+              {
+                "Name": "199",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  128,
+                  28,
+                  28
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "202",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  128,
+                  28,
+                  28
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 11,
+            "name": "node_of_203 + node_of_204 + node_of_205 + node_of_206",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0x263a38afd75e3a43",
+            "metadata": "[ONNX Layer: node_of_203]\u001e[ONNX Layer: node_of_204]\u001e[ONNX Layer: node_of_205]\u001e[ONNX Layer: node_of_206]",
+            "inputs": [
+              {
+                "Name": "202",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  128,
+                  28,
+                  28
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              },
+              {
+                "Name": "199",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  128,
+                  28,
+                  28
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "206",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  128,
+                  28,
+                  28
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 12,
+            "name": "node_of_207 + node_of_208 + node_of_209",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0xdb0b80f591d1bb6d",
+            "metadata": "[ONNX Layer: node_of_207]\u001e[ONNX Layer: node_of_208]\u001e[ONNX Layer: node_of_209]",
+            "inputs": [
+              {
+                "Name": "206",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  128,
+                  28,
+                  28
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "209",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  14,
+                  14
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 13,
+            "name": "node_of_212 + node_of_213",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0x55fb34a08663e5ae",
+            "metadata": "[ONNX Layer: node_of_212]\u001e[ONNX Layer: node_of_213]",
+            "inputs": [
+              {
+                "Name": "206",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  128,
+                  28,
+                  28
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "213",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  14,
+                  14
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 14,
+            "name": "node_of_210 + node_of_211 + node_of_214 + node_of_215",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0xa83b68f30462f971",
+            "metadata": "[ONNX Layer: node_of_210]\u001e[ONNX Layer: node_of_211]\u001e[ONNX Layer: node_of_214]\u001e[ONNX Layer: node_of_215]",
+            "inputs": [
+              {
+                "Name": "209",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  14,
+                  14
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              },
+              {
+                "Name": "213",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  14,
+                  14
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "215",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  14,
+                  14
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 15,
+            "name": "node_of_216 + node_of_217 + node_of_218",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0xded5318b4a444b84",
+            "metadata": "[ONNX Layer: node_of_216]\u001e[ONNX Layer: node_of_217]\u001e[ONNX Layer: node_of_218]",
+            "inputs": [
+              {
+                "Name": "215",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  14,
+                  14
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "218",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  14,
+                  14
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 16,
+            "name": "node_of_219 + node_of_220 + node_of_221 + node_of_222",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0xa83b68f30462f971",
+            "metadata": "[ONNX Layer: node_of_219]\u001e[ONNX Layer: node_of_220]\u001e[ONNX Layer: node_of_221]\u001e[ONNX Layer: node_of_222]",
+            "inputs": [
+              {
+                "Name": "218",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  14,
+                  14
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              },
+              {
+                "Name": "215",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  14,
+                  14
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "222",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  14,
+                  14
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 17,
+            "name": "node_of_223 + node_of_224 + node_of_225",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0x784dcede905d06c0",
+            "metadata": "[ONNX Layer: node_of_223]\u001e[ONNX Layer: node_of_224]\u001e[ONNX Layer: node_of_225]",
+            "inputs": [
+              {
+                "Name": "222",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  14,
+                  14
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "225",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  512,
+                  7,
+                  7
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 18,
+            "name": "node_of_228 + node_of_229",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0x784dcede905d06c0",
+            "metadata": "[ONNX Layer: node_of_228]\u001e[ONNX Layer: node_of_229]",
+            "inputs": [
+              {
+                "Name": "222",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  14,
+                  14
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "229",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  512,
+                  7,
+                  7
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 19,
+            "name": "node_of_226 + node_of_227 + node_of_230 + node_of_231",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0x841c601dec2a75bc",
+            "metadata": "[ONNX Layer: node_of_226]\u001e[ONNX Layer: node_of_227]\u001e[ONNX Layer: node_of_230]\u001e[ONNX Layer: node_of_231]",
+            "inputs": [
+              {
+                "Name": "225",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  512,
+                  7,
+                  7
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              },
+              {
+                "Name": "229",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  512,
+                  7,
+                  7
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "231",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  512,
+                  7,
+                  7
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 20,
+            "name": "node_of_232 + node_of_233 + node_of_234",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0xe29800439b9d3cf7",
+            "metadata": "[ONNX Layer: node_of_232]\u001e[ONNX Layer: node_of_233]\u001e[ONNX Layer: node_of_234]",
+            "inputs": [
+              {
+                "Name": "231",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  512,
+                  7,
+                  7
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "234",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  512,
+                  7,
+                  7
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 21,
+            "name": "node_of_235 + node_of_236 + node_of_237 + node_of_238",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0x841c601dec2a75bc",
+            "metadata": "[ONNX Layer: node_of_235]\u001e[ONNX Layer: node_of_236]\u001e[ONNX Layer: node_of_237]\u001e[ONNX Layer: node_of_238]",
+            "inputs": [
+              {
+                "Name": "234",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  512,
+                  7,
+                  7
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              },
+              {
+                "Name": "231",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  512,
+                  7,
+                  7
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "238",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  512,
+                  7,
+                  7
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 22,
+            "name": "node_of_239 + node_of_240 + node_of_241",
+            "type": "CaskGemmDeconvolution",
+            "precision": "FP16",
+            "tactic": "0x00000000000202d1",
+            "metadata": "[ONNX Layer: node_of_239]\u001e[ONNX Layer: node_of_240]\u001e[ONNX Layer: node_of_241]",
+            "inputs": [
+              {
+                "Name": "238",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  512,
+                  7,
+                  7
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "241",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  14,
+                  14
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 23,
+            "name": "node_of_242 + node_of_243 + node_of_244",
+            "type": "CaskGemmDeconvolution",
+            "precision": "FP16",
+            "tactic": "0x00000000000203b5",
+            "metadata": "[ONNX Layer: node_of_242]\u001e[ONNX Layer: node_of_243]\u001e[ONNX Layer: node_of_244]",
+            "inputs": [
+              {
+                "Name": "241",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  14,
+                  14
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "244",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  28,
+                  28
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 24,
+            "name": "node_of_245 + node_of_246 + node_of_247",
+            "type": "CaskGemmDeconvolution",
+            "precision": "FP16",
+            "tactic": "0x000000000002046d",
+            "metadata": "[ONNX Layer: node_of_245]\u001e[ONNX Layer: node_of_246]\u001e[ONNX Layer: node_of_247]",
+            "inputs": [
+              {
+                "Name": "244",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  28,
+                  28
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "247",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 25,
+            "name": "node_of_248 + PWN(PWN(node_of_249), PWN(node_of_261))",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0xdb0b80f591d1bb6d",
+            "metadata": "[ONNX Layer: node_of_248]\u001e[ONNX Layer: node_of_249]\u001e[ONNX Layer: node_of_261]",
+            "inputs": [
+              {
+                "Name": "247",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "261",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 26,
+            "name": "node_of_262",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0xd8c128ae16cb4132",
+            "metadata": "[ONNX Layer: node_of_262]",
+            "inputs": [
+              {
+                "Name": "261",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "Reformatted Output Tensor 0 to node_of_262",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  18,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 27,
+            "name": "Reformatting CopyNode for Output Tensor 0 to node_of_262",
+            "type": "Reformat",
+            "precision": "FP32",
+            "tactic": "0x00000000000003e8",
+            "metadata": "",
+            "inputs": [
+              {
+                "Name": "Reformatted Output Tensor 0 to node_of_262",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  18,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "262",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  18,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Row major linear FP32"
+              }
+            ]
+          },
+          {
+            "index": 28,
+            "name": "node_of_250 + node_of_251 + node_of_252",
+            "type": "CaskGemmDeconvolution",
+            "precision": "FP16",
+            "tactic": "0x00000000000202d1",
+            "metadata": "[ONNX Layer: node_of_250]\u001e[ONNX Layer: node_of_251]\u001e[ONNX Layer: node_of_252]",
+            "inputs": [
+              {
+                "Name": "238",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  512,
+                  7,
+                  7
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "252",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  14,
+                  14
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 29,
+            "name": "node_of_253 + node_of_254 + node_of_255",
+            "type": "CaskGemmDeconvolution",
+            "precision": "FP16",
+            "tactic": "0x00000000000203b5",
+            "metadata": "[ONNX Layer: node_of_253]\u001e[ONNX Layer: node_of_254]\u001e[ONNX Layer: node_of_255]",
+            "inputs": [
+              {
+                "Name": "252",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  14,
+                  14
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "255",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  28,
+                  28
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 30,
+            "name": "node_of_256 + node_of_257 + node_of_258",
+            "type": "CaskGemmDeconvolution",
+            "precision": "FP16",
+            "tactic": "0x000000000002046d",
+            "metadata": "[ONNX Layer: node_of_256]\u001e[ONNX Layer: node_of_257]\u001e[ONNX Layer: node_of_258]",
+            "inputs": [
+              {
+                "Name": "255",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  28,
+                  28
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "258",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 31,
+            "name": "node_of_259 + PWN(PWN(node_of_260), PWN(node_of_263))",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0xdb0b80f591d1bb6d",
+            "metadata": "[ONNX Layer: node_of_259]\u001e[ONNX Layer: node_of_260]\u001e[ONNX Layer: node_of_263]",
+            "inputs": [
+              {
+                "Name": "258",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "263",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 32,
+            "name": "node_of_264",
+            "type": "CaskConvolution",
+            "precision": "FP16",
+            "tactic": "0xd8c128ae16cb4132",
+            "metadata": "[ONNX Layer: node_of_264]",
+            "inputs": [
+              {
+                "Name": "263",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  256,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "Reformatted Output Tensor 0 to node_of_264",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  42,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ]
+          },
+          {
+            "index": 33,
+            "name": "Reformatting CopyNode for Output Tensor 0 to node_of_264",
+            "type": "Reformat",
+            "precision": "FP32",
+            "tactic": "0x00000000000003e8",
+            "metadata": "",
+            "inputs": [
+              {
+                "Name": "Reformatted Output Tensor 0 to node_of_264",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  42,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Channel major FP16 format where channel % 8 == 0"
+              }
+            ],
+            "outputs": [
+              {
+                "Name": "264",
+                "Location": "Device",
+                "Dimensions": [
+                  1,
+                  42,
+                  56,
+                  56
+                ],
+                "Format/Datatype": "Row major linear FP32"
+              }
+            ]
+          }
+        ],
+        "layer_types": {
+          "CaskConvolution": 24,
+          "CaskGemmDeconvolution": 6,
+          "Reformat": 3,
+          "CaskPooling": 1
+        },
+        "precision_mix": {
+          "FP16": 32,
+          "FP32": 2
+        },
+        "error": "",
+        "parser_errors": [],
+        "warnings": [
+          "First build on this GPU, so every kernel had to be timed (3s). The timings are now cached; rebuilding this model after surgery or quantization will be far quicker."
+        ]
+      },
+      "warnings": [
+        "First build on this GPU, so every kernel had to be timed (3s). The timings are now cached; rebuilding this model after surgery or quantization will be far quicker."
+      ],
+      "artifacts": {
+        "engine": "/home/pc/.pipegen/dhanush.cseiot/7fe542e7-df85-4eb0-9e6c-2552b243ad4c/model_stage/pose_estimation.fp16.plan"
+      },
+      "recorded_at": 1786182210.352694
+    }
+  },
+  "constraint": {},
+  "choices": {}
+}

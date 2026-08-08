@@ -1,0 +1,16 @@
+[property]
+gpu-id=0
+net-scale-factor=0.01735207
+offsets=123.675;116.28;103.53
+model-color-format=0
+model-engine-file=/home/pc/.pipegen/dhanush.cseiot/7fe542e7-df85-4eb0-9e6c-2552b243ad4c/model_stage/pose_estimation.fp16.plan
+infer-dims=3;224;224
+network-input-order=0
+batch-size=1
+network-mode=2
+process-mode=1
+network-type=100
+output-blob-names=262;264
+output-tensor-meta=1
+interval=0
+gie-unique-id=1
