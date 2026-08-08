@@ -1,8 +1,23 @@
 [Screencast from 2026-08-08 15-38-57.webm](https://github.com/user-attachments/assets/cd1c819b-c197-427d-8172-2c5af6fd2acc)
 
 
-<img width="1920" height="1080" alt="Screenshot from 2026-08-08 16-47-52" src="https://github.com/user-attachments/assets/4041c629-3227-4521-ab7e-d7ae44fce893" />
+```
++-------------------------------------------------------------------------+
+|                        PROJECT AURORA ARCHITECTURE                      |
++-------------------------------------------------------------------------+
 
+  +-------------------+      +-------------------+      +-----------------+
+  |  Live Video Feed  | ---> |   Preprocessing   | ---> | Inference Engine|
+  |   (720p @ 30fps)  |      | (CLAHE / Gamma)   |      |  (FP16 TensorRT)|
+  +-------------------+      +-------------------+      +-----------------+
+                                                                 |
+                                                                 v
+  +-------------------+      +-------------------+      +-----------------+
+  | CLI Telemetry     | <--- | Telemetry Stream  | <--- |  Skeletal Key-  |
+  | Dashboard Alert   |      |   (JSONL Format)  |      |  point Extraction|
+  +-------------------+      +-------------------+      +-----------------+
+
+```
 
 
 # CraftifAIHackathon_CRA066: Aurora
@@ -24,4 +39,9 @@ See the demo video link below for the full screen recording showing the PipeGen 
 https://drive.google.com/file/d/1XCsMUqrIckUxQFWm7S3KoEqxT6cYwDgB/view?usp=drive_link
 
 https://drive.google.com/file/d/1XCsMUqrIckUxQFWm7S3KoEqxT6cYwDgB/view?usp=drive_link
+
+
+<img width="1920" height="1080" alt="Screenshot from 2026-08-08 16-47-52" src="https://github.com/user-attachments/assets/4041c629-3227-4521-ab7e-d7ae44fce893" />
+
+
 
